@@ -1,11 +1,8 @@
 blank_issues_enabled: false
 contact_links:
-  - name: GitHub Discussions & Q&A
-    url: https://github.com/Daijunfan/Aexus-Code/discussions
-    about: Ask questions and discuss multi-agent orchestration workflows with the Aexus Code community.
-  - name: Architecture & System Guide
-    url: https://github.com/Daijunfan/Aexus-Code/blob/main/docs/ARCHITECTURE.md
-    about: Review the SQLite WAL control center, 45 ade_* CLI contracts, and 4-quadrant cross-host storage design.
-  - name: Contributing Guide
-    url: https://github.com/Daijunfan/Aexus-Code/blob/main/CONTRIBUTING.md
-    about: Review architectural invariants, local build commands, and test suites before opening a PR.
+  - name: 文档与构建说明
+    url: https://github.com/LexianLix/Codara#readme
+    about: 查看源码构建、当前验收状态和项目文档。
+  - name: 私有安全报告
+    url: https://github.com/LexianLix/Codara/security/advisories/new
+    about: 私下报告权限、数据泄露或其他安全问题。

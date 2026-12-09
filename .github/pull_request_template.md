@@ -1,12 +1,11 @@
-## Summary
-Briefly explain the change and why it improves Aexus Code.
+## 改动
 
-## Key Changes
-- ...
+说明解决的问题、影响范围和主要实现。可附相关 Issue。
 
-## Verification Checklist
-- [ ] `npm run valid-layers-check` & `npm run typecheck-client` pass with 0 errors
-- [ ] `npx eslint --max-warnings=0` passes on all modified files
-- [ ] `npm --prefix extensions/aexus-agents run compile` & `npm --prefix extensions/aexus-agents test` pass
-- [ ] Relevant ADE Node / Browser unit tests added or updated and passing
-- [ ] Preserves zero hidden prompt injection, mutual HMAC `ADE_AGENT_TOKEN` isolation, and `ADE ⇄ IDE` Mirror Symmetry
+## 验证
+
+记录实际运行的命令、使用的平台和结果。涉及界面时可附截图或操作步骤。
+
+## 权限与数据
+
+如涉及文件、工具、凭据或历史，说明影响与恢复方式。

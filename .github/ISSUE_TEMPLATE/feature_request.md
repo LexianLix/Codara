@@ -1,20 +1,18 @@
 ---
-name: Feature Request
-about: Propose a new capability for ADE Project Pages, 45 ade_* CLIs, Cloud Hosts, or Coding Agent adapters
-title: "[Feature]: "
+name: 功能建议
+about: 建议改进 Codara 的开发或实验流程
+title: "[Feature] "
 labels: enhancement
 ---
 
-## Problem & Motivation
-Describe the developer workflow bottleneck this feature solves.
+## 使用场景
 
-## Proposed Solution
-Describe the desired UX, `ade_*` CLI behavior, or canvas orchestration workflow.
+你想完成什么任务？当前在哪一步遇到困难？
 
-## Category
-- [ ] ADE Project Pages & Bidirectional Canvas
-- [ ] Ticket Bus, Departments & Shared Whiteboards (`ade_*` CLIs)
-- [ ] 4-Quadrant Cross-Host Storage & SSH Cloud Hosts (`aexus-ssh://`)
-- [ ] Native Coding Agent Engine Adapter (8 BYO-CLI Engines)
-- [ ] IDE Mirror Symmetry / Chat Streaming UX
-- [ ] Cross-Platform Packaging (macOS / Linux / Windows)
+## 建议的交互
+
+说明涉及的工作台、用户操作和期望结果。涉及工具调用时，可以写明需要读取或改动的资源。
+
+## 验收条件
+
+列出能用来判断建议是否实现的具体行为。

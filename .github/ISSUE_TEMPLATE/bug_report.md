@@ -1,31 +1,29 @@
 ---
-name: Bug Report
-about: Report a reproducible bug in Aexus Code (ADE Project Pages, IDE, Cloud Hosts, or 45 ade_* CLIs)
-title: "[Bug]: "
+name: 问题报告
+about: 报告 Codara 中可以复现的问题
+title: "[Bug] "
 labels: bug
 ---
 
-## Summary
-A clear, concise description of the issue.
+## 问题与复现
 
-## Environment
-- **OS & Architecture**: (e.g., macOS 15 arm64 / Windows 11 x64 / Ubuntu 24.04 x64)
-- **Aexus Code Commit / Version**: (Help → About)
-- **Workbench Mode**: `ADE` / `IDE`
-- **Coding Agent Engine(s)**: (e.g., Claude Code, Codex, Antigravity, Kilo Code, OpenCode, DeepSeek Harness, Cline, Pi)
+简述问题并给出最小复现步骤。涉及 LAB 时，请说明仓库类型、实验状态以及具体操作。
 
-## `ade_whoami` / Diagnostic Context
-```text
-Paste relevant CLI JSON output or Developer Tools console logs here (paths redacted if preferred)
-```
+1.
+2.
 
-## Steps to Reproduce
-1. ...
-2. ...
+## 预期与实际
 
-## Expected vs. Actual Behavior
-- **Expected**:
-- **Actual**:
+- 预期结果
+- 实际结果
 
-## Screenshots / Logs
-Attach screenshots or relevant log lines if applicable.
+## 环境
+
+- Codara 提交或版本
+- 操作系统及架构
+- 工作台（IDE、ADE 或 LAB）
+- 相关 Git、Node.js、pnpm 或 Coding Agent 版本
+
+## 日志或截图
+
+请移除凭据、私有仓库地址与本地用户名后再附上诊断信息。
