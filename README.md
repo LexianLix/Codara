@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/assets/codara-mark.svg" width="88" height="88" alt="Codara 构川图标" style="border-radius: 20px;">
+  <img src="docs/assets/codara-icon.png" width="96" height="96" alt="Codara 构川图标">
 </p>
 
 <h1 align="center">构川 · Codara</h1>
