@@ -1,15 +1,16 @@
 <p align="center">
-  <img src="docs/assets/codara-mark.svg" width="96" height="96" alt="Codara 构川图标">
+  <img src="docs/assets/codara-mark.svg" width="88" height="88" alt="Codara 构川图标" style="border-radius: 20px;">
 </p>
 
-<h1 align="center">Codara · 构川</h1>
+<h1 align="center">构川 · Codara</h1>
 
-<p align="center">面向 Windows 的本地优先多智能体软件工程实验室。</p>
+<p align="center"><strong>面向 Windows 的本地优先多智能体软件工程实验室</strong></p>
 
 <p align="center">
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-344f61?style=flat-square" alt="MIT 许可证"></a>
-  <img src="https://img.shields.io/badge/Windows-first-344f61?style=flat-square" alt="Windows 优先">
-  <a href="docs/DEVELOPMENT_LOG.md"><img src="https://img.shields.io/badge/状态-源码预览-344f61?style=flat-square" alt="源码预览阶段"></a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-201E1C?style=flat-square" alt="Windows 优先">
+  <img src="https://img.shields.io/badge/Architecture-Local--First-201E1C?style=flat-square" alt="本地优先">
+  <a href="docs/DEVELOPMENT_LOG.md"><img src="https://img.shields.io/badge/Stage-Source%20Preview-201E1C?style=flat-square" alt="源码预览阶段"></a>
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-201E1C?style=flat-square" alt="MIT 许可证"></a>
 </p>
 
 <p align="center">
@@ -18,20 +19,30 @@
   <a href="#创建一次实验">创建一次实验</a> ·
   <a href="#从源码构建">从源码构建</a> ·
   <a href="CHANGELOG.md">更新日志</a> ·
-  <a href="https://github.com/LexianLix/Codara/issues">问题反馈</a>
+  <a href="https://github.com/LexianLix/Codara/issues">问题反馈</a> ·
+  <a href="https://myhexu.xyz/">作者主页</a>
 </p>
 
-同一个需求可以有多种实现。构川让你从同一份 Git 提交创建独立实验，记录各自的验收条件，再回到编辑器检查每份改动。它基于 Aexus Code 和 Code-OSS，将日常编辑、Agent 协作和工程实验放进同一个桌面工作台。
+> 同一个需求可以有多种实现。构川让你从同一份 Git 提交创建独立实验，记录各自的验收条件，再回到编辑器逐一检查每份改动。它基于 **Aexus Code** 与 **Code-OSS**，将日常编辑、Agent 协作与工程实验收敛进同一个本地桌面工作台。
 
-**当前状态 · 源码预览。** 第一阶段覆盖本地 Git 实验、历史与安全清理。已通过 5 项 Windows Git 集成测试和 19 项 Electron 工作台测试。完整 Windows 应用启动和安装包仍待验证，Arena 与自动质量验收处于规划阶段。 [开发日志](docs/DEVELOPMENT_LOG.md) · [功能矩阵](docs/FEATURE_MATRIX.md)
+**当前状态 · 源码预览**：第一阶段覆盖本地 Git 实验、历史追溯与安全清理，已通过 5 项 Windows Git 集成测试与 19 项 Electron 工作台测试。完整 Windows 安装包仍待验证，Arena 对比与自动质量验收处于规划阶段。详见 [开发日志](docs/DEVELOPMENT_LOG.md) · [功能矩阵](docs/FEATURE_MATRIX.md)。
 
 ## 三个工作台
 
-| 工作台 | 用途 |
-| --- | --- |
-| **IDE** | 使用 Code-OSS 编辑器、终端、调试器、Git 与扩展生态开展日常开发。 |
-| **ADE** | 沿用 Aexus Code 的 Agent 项目视图、组织关系、Ticket、共享白板与引擎适配器。 |
-| **LAB** | 从本地 Git 提交创建独立实验，记录验收条件、工作区和历史。 |
+```mermaid
+flowchart LR
+  HEAD["本地 Git HEAD"] --> LAB["LAB · 实验管理<br/>独立 Worktree + 验收条件"]
+  LAB --> IDE["IDE · Code-OSS 编辑器<br/>逐行审查 / 终端 / 调试"]
+  LAB --> ADE["ADE · Agent 协作台<br/>Ticket / 共享白板 / 多引擎"]
+  IDE -. 验收对比 .-> HEAD
+  ADE -. 协作交付 .-> HEAD
+```
+
+| 工作台 | 核心定位 | 关键能力 |
+| --- | --- | --- |
+| **IDE** | 日常代码工程 | 完整 Code-OSS 编辑器、集成终端、调试器、Git 与扩展生态 |
+| **ADE** | 多智能体协作 | 沿用 Aexus Code 的 Agent 项目视图、组织关系、Ticket、共享白板与引擎适配器 |
+| **LAB** | 平行实验工坊 | 从同一本地 Git 提交一键派生隔离 Worktree，沉淀验收条件与可追溯历史 |
 
 ## 创建一次实验
 
@@ -84,3 +95,19 @@ node --test test/codara-lab/experiments.test.mts
 构川是个人维护的开源项目，以 Aexus Code 提交 `27643ec` 为基线，继承 Code-OSS 1.146.0。感谢 Daijunfan、Microsoft 和上游贡献者。 [Aexus Code](https://github.com/Daijunfan/Aexus-Code/tree/27643ecdb82fdbc23829ed7b0141715c0050e0f3) · [Code-OSS](https://github.com/microsoft/vscode/tree/69047191fc427f2f92828279aae1d90d8eeda7ab)
 
 仓库采用 [MIT 许可证](LICENSE.txt)，并保留[第三方声明](ThirdPartyNotices.txt)、[组件清单](cgmanifest.json)与[许可证清单](cglicenses.json)。外部 Coding Agent、扩展与模型服务适用各自许可及服务条款。
+
+---
+
+<p align="center">
+  <strong><a href="https://myhexu.xyz/">Lexian</a> 独立作品矩阵</strong><br/>
+  <sub>桌面工作台 &amp; 开源教材：</sub>
+  <a href="https://github.com/LexianLix/Codara">构川 Codara</a> ·
+  <a href="https://github.com/LexianLix/foliora">阅屿 Foliora</a> ·
+  <a href="https://github.com/LexianLix/neiora">邻栖 Neiora</a> ·
+  <a href="https://github.com/LexianLix/OpenCS-Textbooks">知序 OpenCS</a><br/>
+  <sub>移动应用 &amp; 声场：</sub>
+  <a href="https://github.com/LexianLix/ondune">音潋 Ondune</a> ·
+  <a href="https://github.com/LexianLix/echora">聆汐 Echora</a> ·
+  <a href="https://github.com/LexianLix/manxia">漫匣 Manxia</a> ·
+  <a href="https://myhexu.xyz/hexu/">禾序 Hexu</a>
+</p>

@@ -1,10 +1,16 @@
 <p align="center">
-  <img src="docs/assets/codara-mark.svg" width="96" height="96" alt="Codara mark">
+  <img src="docs/assets/codara-mark.svg" width="88" height="88" alt="Codara mark" style="border-radius: 20px;">
 </p>
 
 <h1 align="center">Codara · 构川</h1>
 
-<p align="center">A Windows-first, local-first software engineering lab for coding agents.</p>
+<p align="center"><strong>A Windows-first, local-first multi-agent software engineering lab</strong></p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-201E1C?style=flat-square" alt="Windows-first">
+  <img src="https://img.shields.io/badge/Architecture-Local--First-201E1C?style=flat-square" alt="Local-First">
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-201E1C?style=flat-square" alt="MIT License"></a>
+</p>
 
 <p align="center">
   <a href="README.md">简体中文</a> ·
