@@ -60,6 +60,7 @@ dist
 # Local agent validation evidence & workspace-only notes
 .agent-validation/
 AGENTS.md
+!/AGENTS.md
 audit*.md
 promo-gallery/
 Rebuild/

@@ -245,10 +245,9 @@ export function isAutonomousModeEnabled(): boolean {
 	try {
 		const cfg = vscode.workspace.getConfiguration('aexus.ade', null);
 		const inspected = cfg.inspect<boolean>('autonomousMode');
-		const effective = inspected?.globalValue ?? inspected?.defaultValue ?? cfg.get<boolean>('autonomousMode', true);
-		return effective !== false;
+		return (inspected?.globalValue ?? inspected?.defaultValue) === true;
 	} catch {
-		return true;
+		return false;
 	}
 }
 

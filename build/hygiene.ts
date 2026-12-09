@@ -22,6 +22,7 @@ const copyrightHeaderLines = [
 	' *  Licensed under the MIT License. See License.txt in the project root for license information.',
 	' *--------------------------------------------------------------------------------------------*/',
 ];
+const codaraCopyrightLine = ' *  Copyright (c) Codara contributors. All rights reserved.';
 
 interface VinylFileWithLines extends VinylFile {
 	__lines: string[];
@@ -163,7 +164,7 @@ export function hygiene(some: NodeJS.ReadWriteStream | string[] | undefined, run
 		const lines = file.__lines;
 
 		for (let i = 0; i < copyrightHeaderLines.length; i++) {
-			if (lines[i] !== copyrightHeaderLines[i]) {
+			if (lines[i] !== copyrightHeaderLines[i] && !(i === 1 && lines[i] === codaraCopyrightLine)) {
 				console.error(file.relative + ': Missing or bad copyright statement');
 				errorCount++;
 				break;

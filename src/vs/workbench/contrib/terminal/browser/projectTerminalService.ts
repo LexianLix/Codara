@@ -259,13 +259,13 @@ export class ProjectTerminalService extends Disposable implements IProjectTermin
 	}
 
 	get projects(): readonly IProjectTerminalTarget[] {
-		return this._modes.mode === 'ide'
+		return this._modes.mode !== 'ade'
 			? this._ide.orderedProjects.map(folder => this._workspaceTarget(folder.uri, folder.name))
 			: this._ade.projects.map(project => this._workspaceTarget(project.uri, project.name));
 	}
 
 	get currentProject(): IProjectTerminalTarget | undefined {
-		if (this._modes.mode === 'ide') {
+		if (this._modes.mode !== 'ade') {
 			const ideProject = this._ide.selectedProject;
 			return ideProject ? this._workspaceTarget(ideProject.uri, ideProject.name) : undefined;
 		}

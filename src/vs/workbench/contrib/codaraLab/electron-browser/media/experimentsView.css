@@ -1,0 +1,81 @@
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Codara contributors. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+.monaco-workbench .codara-experiments {
+	box-sizing: border-box;
+	height: 100%;
+	overflow: auto;
+	padding: var(--vscode-spacing-size160) var(--vscode-spacing-size120) var(--vscode-spacing-size200);
+	color: var(--vscode-sideBar-foreground, var(--vscode-foreground));
+	overflow-wrap: anywhere;
+}
+
+.codara-experiments h2,
+.codara-experiments h3,
+.codara-experiments h4 {
+	margin: 0 0 8px;
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+.codara-experiments h2 { font-size: 16px; }
+.codara-experiments h3,
+.codara-experiments h4 { font-size: var(--vscode-fontSize-heading3); }
+
+.codara-experiments-hint,
+.codara-experiments-state,
+.codara-experiments dt {
+	color: var(--vscode-descriptionForeground);
+}
+
+.codara-experiments-hint,
+.codara-experiments-status {
+	margin: 0 0 10px;
+	line-height: 1.45;
+}
+
+.codara-experiments-status { margin-top: 10px; }
+.codara-experiments-status:empty { margin-bottom: 0; }
+.codara-experiments-status.error,
+.codara-experiments-error { color: var(--vscode-errorForeground); }
+
+.codara-experiments-actions {
+	display: flex;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.codara-experiments-actions > .monaco-button { width: auto; }
+.codara-experiments-history { margin-top: 16px; }
+
+.codara-experiments-entry {
+	padding: var(--vscode-spacing-size100) 0;
+	border-top: 1px solid var(--aexus-hairline, var(--vscode-sideBarSectionHeader-border, var(--vscode-widget-border)));
+}
+
+.codara-experiments-entry summary {
+	cursor: pointer;
+	padding: var(--vscode-spacing-size20);
+	font-weight: var(--vscode-fontWeight-semiBold);
+}
+
+.codara-experiments-entry summary:focus-visible {
+	outline: 1px solid var(--vscode-focusBorder);
+	outline-offset: 2px;
+}
+
+.codara-experiments-state {
+	margin-inline-start: 8px;
+	font-size: var(--vscode-fontSize-label2);
+	font-weight: var(--vscode-fontWeight-regular);
+}
+
+.codara-experiments dt { margin-top: 6px; }
+
+.codara-experiments dd {
+	margin: 2px 0 0;
+	font-family: var(--monaco-monospace-font);
+}
+
+.codara-experiments-entry ul { padding-inline-start: 18px; }

@@ -1,4 +1,29 @@
-# Aexus Code Architecture
+# Codara 架构
+
+## 三工作台
+
+IDE 和 ADE 沿用原版 `WorkbenchModeService`、分段控件及视图容器。LAB 使用相同的模式上下文和侧栏挂载点，独立注册实验视图。当前编辑器组、终端会话与 ADE 控制中心独立于 LAB 的历史界面。LAB 的 Windows 桌面入口可从标题栏或命令面板进入，具体交互见[界面规范](UI_UX_SPEC.md)。
+
+```mermaid
+flowchart LR
+  Switch["IDE / ADE / LAB"] --> IDE["Code-OSS Explorer 和编辑器"]
+  Switch --> ADE["Aexus 项目画布和 Agent"]
+  Switch --> LAB["Experiments 视图"]
+  LAB --> IPC["桌面 IPC"]
+  IPC --> Service["Electron 主进程实验服务"]
+  Service --> Store["应用数据目录里的实验历史"]
+  Service --> Git["Git Worktree 和源仓库提交"]
+```
+
+平台 `codaraLab/common` 定义数据及 IPC 边界，`codaraLab/node` 封装 Git 和持久化，Electron 主进程集中串行化同一应用实例的实验操作。LAB 渲染端使用 Code-OSS 的本地目录选择、Quick Input、确认对话框，以及新窗口打开文件夹。源代码和实验元数据通过同一进程内的受限请求关联。
+
+后续运行层通过[Agent 协议](AGENT_PROTOCOL.md)关联任务、运行、事件、验收，与 ADE 已有 Ticket / 白板进行显式映射。Code-OSS 的编辑器、Git 扩展、调试和终端继续提供开发功能。
+
+## 上游架构参考
+
+以下为 Aexus Code 上游架构说明。数据路径描述上游默认值，Codara 桌面将 ADE 控制中心路径设置在当前应用数据目录下的 `ade/`。
+
+### Aexus Code Architecture
 
 Aexus Code (`v1.1.0`) is an open-source, MIT-licensed desktop workbench built on `Code - OSS` (`1.146.0`) that unites a full-parity **IDE (`IDE`)** and a lightweight cross-host multi-agent **Agent Development Environment (`ADE`)** inside one cross-platform Electron application (`macOS`, `Linux`, `Windows`), connected to the [Open VSX Registry](https://open-vsx.org/).
 

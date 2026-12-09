@@ -59,7 +59,7 @@ import { IsCompactTitleBarContext, TitleBarVisibleContext } from '../../../commo
 import { ServiceCollection } from '../../../../platform/instantiation/common/serviceCollection.js';
 import { WORKBENCH_MENU_MOTION_CLASS, workbenchMenuCloseAnimation } from '../../actions/menuMotion.js';
 import { Radio } from '../../../../base/browser/ui/radio/radio.js';
-import { IWorkbenchModeService } from '../../../services/workbenchMode/common/workbenchMode.js';
+import { IWorkbenchModeService, WorkbenchMode } from '../../../services/workbenchMode/common/workbenchMode.js';
 
 export interface ITitleVariable {
 	readonly name: string;
@@ -544,19 +544,26 @@ export class BrowserTitlebarPart extends Part implements ITitlebarPart {
 
 		if (!this.isAuxiliary && hasCustomTitlebar(this.configurationService, this.titleBarStyle)) {
 			const initialMode = this.workbenchModeService.mode;
+			const modes: readonly WorkbenchMode[] = isWeb ? ['ide', 'ade'] : ['ide', 'ade', 'lab'];
 			const modeSelector = this._register(new Radio({
 				className: 'segmented',
 				ariaLabel: localize('workbenchMode', "Development Environment"),
 				hoverDelegate: this.hoverDelegate,
-				items: [
-					{ text: localize('ideMode', "IDE"), ariaLabel: localize('ideMode', "IDE"), tooltip: localize('ideModeDescription', "Integrated Development Environment"), isActive: initialMode === 'ide' },
-					{ text: localize('adeMode', "ADE"), ariaLabel: localize('adeMode', "ADE"), tooltip: localize('adeModeDescription', "Agent Development Environment"), isActive: initialMode === 'ade' }
-				]
+				items: modes.map(mode => ({
+					text: mode.toUpperCase(),
+					ariaLabel: mode.toUpperCase(),
+					tooltip: {
+						ide: localize('ideModeDescription', "Integrated Development Environment"),
+						ade: localize('adeModeDescription', "Agent Development Environment"),
+						lab: localize('labModeDescription', "Software Engineering Laboratory"),
+					}[mode],
+					isActive: initialMode === mode,
+				})),
 			}));
-			this._register(modeSelector.onDidSelect(index => this.workbenchModeService.setMode(index === 0 ? 'ide' : 'ade')));
+			this._register(modeSelector.onDidSelect(index => this.workbenchModeService.setMode(modes[index])));
 			this._register(this.workbenchModeService.onDidChangeMode(mode => {
 				modeSelector.domNode.dataset.mode = mode;
-				modeSelector.setActiveItem(mode === 'ide' ? 0 : 1);
+				modeSelector.setActiveItem(modes.indexOf(mode));
 			}));
 			modeSelector.domNode.classList.add('workbench-mode-switch');
 			modeSelector.domNode.dataset.mode = initialMode;

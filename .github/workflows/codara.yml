@@ -1,0 +1,30 @@
+name: Codara Windows checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  lab:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - name: Install dependencies for source checks
+        run: |
+          pnpm install --frozen-lockfile --ignore-scripts
+          pnpm -C build install --frozen-lockfile --ignore-scripts
+      - name: Compile and test with Git for Windows
+        run: |
+          pnpm run transpile-client
+          node --test test/codara-lab/experiments.test.mts

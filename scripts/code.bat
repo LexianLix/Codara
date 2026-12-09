@@ -1,7 +1,7 @@
 @echo off
 setlocal
 
-title Aexus Code Dev
+title Codara Dev
 
 set ELECTRON_RUN_AS_NODE=
 set VSCODE_NODE_COMPILE_CACHE_ROOT=

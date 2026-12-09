@@ -7,12 +7,13 @@ import { Event } from '../../../../base/common/event.js';
 import { RawContextKey } from '../../../../platform/contextkey/common/contextkey.js';
 import { createDecorator } from '../../../../platform/instantiation/common/instantiation.js';
 
-export type WorkbenchMode = 'ide' | 'ade';
+export type WorkbenchMode = 'ide' | 'ade' | 'lab';
 export const WorkbenchModeContext = new RawContextKey<WorkbenchMode>('aexusWorkbenchMode', 'ide');
 export const AdeEditorPartContext = new RawContextKey<boolean>('aexusAdeEditorPart', false);
 export const WorkbenchModeViewContainers = {
 	ide: 'workbench.view.explorer',
 	ade: 'workbench.view.ade',
+	lab: 'workbench.view.codaraLab',
 	adeInspector: 'workbench.view.adeInspector',
 } as const;
 

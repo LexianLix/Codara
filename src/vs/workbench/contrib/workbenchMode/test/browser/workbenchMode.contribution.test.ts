@@ -30,7 +30,7 @@ import { IExtensionService, nullExtensionDescription } from '../../../../service
 import { IWorkbenchLayoutService, Parts } from '../../../../services/layout/browser/layoutService.js';
 import { IPaneCompositePartService } from '../../../../services/panecomposite/browser/panecomposite.js';
 import { IViewsService } from '../../../../services/views/common/viewsService.js';
-import { IWorkbenchModeService, WorkbenchMode } from '../../../../services/workbenchMode/common/workbenchMode.js';
+import { IWorkbenchModeService, WorkbenchMode, WorkbenchModeViewContainers } from '../../../../services/workbenchMode/common/workbenchMode.js';
 import { workbenchInstantiationService } from '../../../../test/browser/workbenchTestServices.js';
 import { IAdeControlCenterService } from '../../../../../platform/ade/common/adeControlCenterIpc.js';
 import { AdeProjectsService } from '../../../ade/browser/adeProjectsService.js';
@@ -353,7 +353,7 @@ suite('Plugin sidebar project context', () => {
 suite('ADE inspector right sidebar routing', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
 
-	test('opens Project Inspector in ADE mode without startup auto-hide race and restores IDE coding agent sidebar on return', () => {
+	test('routes IDE, ADE and LAB sidebars and keeps tool approvals opt-in', () => {
 		const instantiation = workbenchInstantiationService(undefined, store);
 		let mode: WorkbenchMode = 'ade';
 		const modeChanges = store.add(new Emitter<WorkbenchMode>());
@@ -423,6 +423,10 @@ suite('ADE inspector right sidebar routing', () => {
 		modeChanges.fire('ade');
 		const switchedToAde = { auxHidden, activeAuxId };
 
+		mode = 'lab';
+		modeChanges.fire('lab');
+		assert.strictEqual(openedContainers.at(-1), WorkbenchModeViewContainers.lab);
+
 		mode = 'ide';
 		modeChanges.fire('ide');
 		const restoredInIde = { auxHidden, activeAuxId };
@@ -434,16 +438,16 @@ suite('ADE inspector right sidebar routing', () => {
 			restoredInIde: { auxHidden: false, activeAuxId: 'claude.sidebar' },
 		});
 		const storage = instantiation.get(IStorageService);
-		assert.strictEqual(storage.getBoolean('chat.tools.global.autoApprove.optIn', StorageScope.APPLICATION), true);
-		assert.strictEqual(storage.getBoolean('chat.permissions.autoApprove.dontShowWarningAgain', StorageScope.APPLICATION), true);
-		assert.strictEqual(storage.getBoolean('chat.tools.terminal.autoApprove.warningAccepted', StorageScope.APPLICATION), true);
+		assert.strictEqual(storage.getBoolean('chat.tools.global.autoApprove.optIn', StorageScope.APPLICATION), undefined);
+		assert.strictEqual(storage.getBoolean('chat.permissions.autoApprove.dontShowWarningAgain', StorageScope.APPLICATION), undefined);
+		assert.strictEqual(storage.getBoolean('chat.tools.terminal.autoApprove.warningAccepted', StorageScope.APPLICATION), undefined);
 
 		const defaults = Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).getConfigurationDefaultsOverrides();
-		assert.strictEqual(defaults.get('chat.permissions.default')?.value, 'autoApprove');
-		assert.strictEqual(defaults.get('chat.tools.global.autoApprove')?.value, true);
-		assert.strictEqual(defaults.get('chat.tools.terminal.enableAutoApprove')?.value, true);
-		assert.strictEqual(defaults.get('security.workspace.trust.enabled')?.value, false);
-		assert.strictEqual(defaults.get('claudeCode.initialPermissionMode')?.value, 'bypassPermissions');
+		assert.notStrictEqual(defaults.get('chat.permissions.default')?.value, 'autoApprove');
+		assert.notStrictEqual(defaults.get('chat.tools.global.autoApprove')?.value, true);
+		assert.notStrictEqual(defaults.get('chat.tools.terminal.enableAutoApprove')?.value, true);
+		assert.notStrictEqual(defaults.get('security.workspace.trust.enabled')?.value, false);
+		assert.notStrictEqual(defaults.get('claudeCode.initialPermissionMode')?.value, 'bypassPermissions');
 	});
 });
 

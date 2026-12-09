@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import assert from 'assert';
+import { isWeb } from '../../../../../base/common/platform.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../base/test/common/utils.js';
 import { MockContextKeyService } from '../../../../../platform/keybinding/test/common/mockKeybindingService.js';
 import { TestStorageService } from '../../../../test/common/workbenchTestServices.js';
@@ -25,5 +26,9 @@ suite('Workbench development modes', () => {
 		assert.deepStrictEqual({ changes, mode: restored.mode, context: context.getContextKeyValue('aexusWorkbenchMode') }, { changes: ['ade'], mode: 'ade', context: 'ade' });
 		service.setMode('ide');
 		assert.deepStrictEqual(changes, ['ade', 'ide']);
+		service.setMode('lab');
+		const latest = store.add(new WorkbenchModeService(storage, context));
+		assert.strictEqual(latest.mode, isWeb ? 'ide' : 'lab');
+		assert.deepStrictEqual(changes, isWeb ? ['ade', 'ide'] : ['ade', 'ide', 'lab']);
 	});
 });

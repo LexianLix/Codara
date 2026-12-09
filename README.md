@@ -1,105 +1,86 @@
 <p align="center">
-  <img src="docs/assets/aexus-logo.png" width="88" alt="Aexus Code Monochrome Logo" />
+  <img src="docs/assets/codara-mark.svg" width="96" height="96" alt="Codara 构川图标">
 </p>
 
-<h1 align="center">Aexus Code</h1>
+<h1 align="center">Codara · 构川</h1>
+
+<p align="center">面向 Windows 的本地优先多智能体软件工程实验室。</p>
 
 <p align="center">
-  <strong>Open-Source Cross-Host Multi-Agent Workbench &amp; Mirror-Symmetric IDE</strong><br/>
-  1..N ADE Project Pages per Folder · Single-Parent Reporting Tree &amp; Connected Department Subtrees · 45 Mutual-HMAC <code>ade_*</code> CLIs · 4-Quadrant Cross-Host Storage · 8 Native BYO-CLI Engines
-</p>
-
-<p align="center">
-  <a href="https://github.com/Daijunfan/Aexus-Code/actions/workflows/aexus-ci.yml"><img src="https://github.com/Daijunfan/Aexus-Code/actions/workflows/aexus-ci.yml/badge.svg" alt="Aexus Code CI" /></a>
-  <a href="https://github.com/Daijunfan/Aexus-Code/releases"><img src="https://img.shields.io/badge/Release-v1.1.0%20%C2%B7%20macOS%20%C2%B7%20Linux%20%C2%B7%20Windows-0284c7?style=flat-square" alt="Releases v1.1.0" /></a>
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-0f172a?style=flat-square" alt="MIT License" /></a>
-  <a href="https://open-vsx.org/"><img src="https://img.shields.io/badge/Extensions-Open%20VSX-6366f1?style=flat-square" alt="Open VSX Registry" /></a>
-  <img src="https://img.shields.io/badge/Modes-ADE%20%E2%87%84%20IDE%20Symmetry-2563eb?style=flat-square" alt="ADE IDE Mirror Symmetry" />
-  <img src="https://img.shields.io/badge/Native%20Engines-8%20BYO--CLI%20Agents-059669?style=flat-square" alt="8 Native Coding Agent Engines" />
+  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-344f61?style=flat-square" alt="MIT 许可证"></a>
+  <img src="https://img.shields.io/badge/Windows-first-344f61?style=flat-square" alt="Windows 优先">
+  <a href="docs/DEVELOPMENT_LOG.md"><img src="https://img.shields.io/badge/状态-源码预览-344f61?style=flat-square" alt="源码预览阶段"></a>
 </p>
 
 <p align="center">
-  <strong>English</strong> · <a href="docs/README.zh-CN.md">简体中文</a> · <a href="docs/ARCHITECTURE.md">Architecture</a> · <a href="docs/gallery.md">Visual Gallery</a> · <a href="SECURITY.md">Security</a> · <a href="CHANGELOG.md">Changelog</a> · <a href="CONTRIBUTING.md">Contributing</a> · <a href="CODE_OF_CONDUCT.md">Code of Conduct</a>
+  <a href="README_EN.md">English</a> ·
+  <a href="#三个工作台">三个工作台</a> ·
+  <a href="#创建一次实验">创建一次实验</a> ·
+  <a href="#从源码构建">从源码构建</a> ·
+  <a href="CHANGELOG.md">更新日志</a> ·
+  <a href="https://github.com/LexianLix/Codara/issues">问题反馈</a>
 </p>
 
-<p align="center">
-  <img src="docs/promo/aexus-01-flagship-command-center-dark.png" width="100%" alt="Aexus Code ADE Command Center" />
-</p>
+同一个需求可以有多种实现。构川让你从同一份 Git 提交创建独立实验，记录各自的验收条件，再回到编辑器检查每份改动。它基于 Aexus Code 和 Code-OSS，将日常编辑、Agent 协作和工程实验放进同一个桌面工作台。
 
-## Overview
+**当前状态 · 源码预览。** 第一阶段覆盖本地 Git 实验、历史与安全清理。已通过 5 项 Windows Git 集成测试和 19 项 Electron 工作台测试。完整 Windows 应用启动和安装包仍待验证，Arena 与自动质量验收处于规划阶段。 [开发日志](docs/DEVELOPMENT_LOG.md) · [功能矩阵](docs/FEATURE_MATRIX.md)
 
-**Aexus Code** (`v1.1.0`) is an MIT-licensed, local-first desktop workbench built on `Code - OSS` (`1.146.0`) with [Open VSX](https://open-vsx.org/) compatibility and zero bundled Copilot telemetry. It pairs a full-parity VS Code **IDE (`IDE`)** with a lightweight cross-host **Agent Development Environment (`ADE`)**:
+## 三个工作台
 
-1. **Workspace Folder → `1..N` Project Pages & Bidirectional Reporting-Tree Canvas** — Create any number of isolated ADE Project Pages under local `file://` or zero-server `aexus-ssh://` folders (with side-by-side editor split support). Each Project Page renders a single-parent reporting tree (`L1..LN`, `344×188` employee cards + `276×164` shared whiteboards) with forced bidirectional arrows, 3000ms arc-length proportional Ticket flow particles, edge hover last-transfer timestamps, and click-to-inspect full Ticket history & detail popovers.
-2. **45 Standalone `ade_*` CLI Executables & Full-Duplex Mutual HMAC-SHA256 Auth** — Employees collaborate exclusively through 45 focused `ade_*` CLI commands across 4 modules (**Base**, **Ticket**, **Orchestration**, **Whiteboard**) over a `0600` local Unix socket or SSH StreamLocal reverse tunnel, using in-memory `ADE_AGENT_TOKEN` challenge-response authentication with zero plaintext secrets on disk.
-3. **Zero Hidden Prompt Injection & On-Demand `0444` Module Manuals** — All 8 coding agent engines run with zero hidden prompt wrappers or monkey-patched extension preloads. Agents read a concise workspace `AGENTS.md` router and pull `0444` read-only module manuals (`ticket.md`, `orchestration.md`, `whiteboard.md`) on demand via `ade_sysprompt_path`.
-4. **Formal Connected Department Subtrees, Shared Whiteboards & Zero-Tension Ticket Archive** — Enforces strict top-down supervision, nested connected department subtrees, 2-level whiteboard access control with lossless upward ownership transfer on employee deletion, and `zlib.gzip` local detail archiving + physical tombstone cleanup on `ade_destroy`.
-5. **4-Quadrant Dynamic Cross-Host Storage & Zero-Server SSH Cloud Hosts** — Transparently stores and streams Ticket details and Whiteboard file backups across local Mac and remote SSH Cloud Hosts (same-cloud zero-round-trip local copy, 3-way SHA-256 SSH stream verification, lexicographical dual-host locks preventing AB-BA deadlocks, and resumable CAS online storage migration) without installing `vscode-server` or modifying `~/.ssh/config`.
-6. **8 Native BYO-CLI Coding Engines with 60fps Dual-Path Live Streaming** — Run **Claude Code**, **Codex**, **Google Antigravity**, **Kilo Code**, **OpenCode**, **DeepSeek Harness**, **Cline**, and **Pi** in isolated per-employee daemon slots (`ade:<projectId>:<agentId>`), with context-preserving `steer` preemption (`killTree: false`) and zero-flicker 60fps streaming whether the chat tab is already open or opened mid-turn.
+| 工作台 | 用途 |
+| --- | --- |
+| **IDE** | 使用 Code-OSS 编辑器、终端、调试器、Git 与扩展生态开展日常开发。 |
+| **ADE** | 沿用 Aexus Code 的 Agent 项目视图、组织关系、Ticket、共享白板与引擎适配器。 |
+| **LAB** | 从本地 Git 提交创建独立实验，记录验收条件、工作区和历史。 |
 
-## 8 Native Coding Agent Engines
+## 创建一次实验
 
-| Engine | Session Type | Default CLI | Transport & Isolation |
-| :--- | :--- | :--- | :--- |
-| **Claude Code** | `aexus-claude` | `claude` | Streaming JSON CLI · `SIGINT` (`killTree: false`) context-preserving `steer` |
-| **Codex** | `aexus-codex` | `codex` | `app-server` JSON-RPC · per-employee daemon slot & `ignore_default_excludes: true` |
-| **Google Antigravity** | `aexus-antigravity` | `agy` | `agy acp` ConnectRPC · `.agents/rules/ade-routing.md` routing sync |
-| **Kilo Code** | `aexus-kilo` | `kilo` | Loopback server / SSE · `POST /session/:id/abort` turn preemption |
-| **OpenCode** | `aexus-opencode` | `opencode` | Loopback server / SSE · per-employee daemon slot |
-| **DeepSeek Harness** | `aexus-dsh` | `dsh` | `--profile acp` + multi-frame Zstandard `.jsonl.zstd` history |
-| **Cline** | `aexus-cline` | `cline` | `cline --acp` streaming protocol · `session/cancel` preemption |
-| **Pi** | `aexus-pi` | `pi` | `pi --mode rpc` native `steer` / JSONL session lifecycle |
+1. 从标题栏切换到 **LAB**，或在命令面板运行 **LAB: Open Experiments**。
+2. 选择 **New Experiment**，指定本地 Git 仓库、实验名称和可选验收条件。
+3. 在 **History** 中展开该实验，核对完整提交、Git 版本、源路径和实验目录。选择 **Open Worktree** 可在新窗口开发。
+4. 用 **Remove Worktree** 清理已完成的实验。清理前需确认，存在改动、忽略文件、分支或其他提交的工作区会被保留。清理后仍可查阅历史。
 
-## 45 `ade_*` CLI Command Matrix
+实验使用已提交的 HEAD。源目录中的未提交改动留在原处，实验文件和历史记录保存在本机。Git Worktree 提供代码目录与索引隔离，进程和工具权限仍由本机环境管理。 [实验系统](docs/EXPERIMENT_SYSTEM.md) · [安全模型](docs/SECURITY_MODEL.md)
 
-Inside every ADE Project employee session, `bin/ade_*` (locally) or `~/.ade_store/_bin/ade_*` (on SSH Cloud Hosts) is prepended to `PATH` with `ADE_AGENT_TOKEN` injected automatically:
+## 从源码构建
 
-| Module | Commands | Purpose |
-| :--- | :--- | :--- |
-| **0. Base (3)** | `ade_whoami` · `ade_sysprompt_path` · `ade_sysprompt_update` | Inspect caller identity/counts, resolve local `0444` manual paths, and check manual revision diffs. |
-| **1. Ticket (7)** | `ade_create` · `ade_destroy` · `ade_edit` · `ade_list` · `ade_get` · `ade_detail` · `ade_history` | Non-blocking superior↔subordinate bound task batons (`queue` / `steer`), detail pointers, history chains, and gzip-archived clean destruction. |
-| **2. Orchestration (15)** | `ade_host_list` · `ade_engine_list` · `ade_model_list` · `ade_agent_list` · `ade_agent_create` · `ade_agent_edit` · `ade_agent_move` · `ade_agent_delete` · `ade_dept_create` · `ade_dept_edit` · `ade_dept_delete` · `ade_dept_member` · `ade_dept_members` · `ade_dept_info` · `ade_wb_grant` | Probe hosts/engines/models, manage subordinate nodes in the reporting tree, manage nested connected department subtrees, and grant individual whiteboard access. |
-| **3. Whiteboard (20)** | `ade_wb_list` · `ade_wb_my_perm` · `ade_wb_members` · `ade_wb_create` · `ade_wb_config` · `ade_wb_delete` · `ade_wb_tags` · `ade_wb_tag_manage` · `ade_wb_post_msg` · `ade_wb_upload_file` · `ade_wb_items` · `ade_wb_get_msg` · `ade_wb_download` · `ade_wb_edit_item` · `ade_wb_delete_item` · `ade_wb_manage_item` · `ade_wb_note_send` · `ade_wb_note_unread` · `ade_wb_note_detail` · `ade_wb_unread_all` | Asynchronous shared messages, independent cross-host file backups, controlled tag pools, owner curation, and `<=300`-char inline / `>300`-char pointer role notes (with automatic `unread_count` on all 17 single-board commands). |
-
-## Quick Start: Download or Build from Source
-
-### Option A — Prebuilt Binary Release (`v1.1.0`)
-
-Download prebuilt archives from **[GitHub Releases](https://github.com/Daijunfan/Aexus-Code/releases)** ([Open VSX](https://open-vsx.org/) pre-configured):
-- **macOS (`arm64` / `x64`)**: `Aexus-Code-v1.1.0-darwin-*.dmg` or `.zip` *(for ad-hoc signed builds, run `xattr -dr com.apple.quarantine "/Applications/Aexus Code.app"` on first launch)*.
-- **Linux (`x64`)**: `Aexus-Code-v1.1.0-linux-x64.tar.gz`
-- **Windows (`x64`)**: `Aexus-Code-v1.1.0-win32-x64.zip`
-
-### Option B — Build from Source
-
-Requires **Node.js `24.x`** (see [`.nvmrc`](.nvmrc)), **`pnpm@12.16.0`**, Python 3, Git, OpenSSH, and platform C++ build tools:
-
-```bash
-# 1. Install dependencies & fast-transpile core + extensions/aexus-agents (generates 45 ade_* shims)
-./scripts/aexus-env.sh pnpm install
-./scripts/aexus-env.sh pnpm run build-fast
-
-# 2. Compile & test the 8-engine extension and 45 ade_* CLIs
-(cd extensions/aexus-agents && ./../../scripts/aexus-env.sh npm run compile && ./../../scripts/aexus-env.sh npm test)
-
-# 3. Launch from source
-./scripts/aexus-env.sh ./scripts/code.sh
-
-# 4. Package for macOS / Linux
-ARCH=$(uname -m | sed 's/x86_64/x64/')
-./scripts/aexus-env.sh pnpm run gulp "vscode-darwin-${ARCH}"
-```
-
-Windows PowerShell:
+Windows 完整开发构建需要 Git for Windows、Node.js **24.22.1**、pnpm **12.16.0**、Python 3、MSVC C++ Build Tools 和 Windows SDK。 [Code-OSS 前置条件](https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites)
 
 ```powershell
-.\scripts\aexus-env.ps1 pnpm install
+git clone https://github.com/LexianLix/Codara.git
+cd Codara
+.\scripts\aexus-env.ps1 pnpm install --frozen-lockfile
 .\scripts\aexus-env.ps1 pnpm run build-fast
 .\scripts\aexus-env.ps1 .\scripts\code.bat
-.\scripts\aexus-env.ps1 pnpm run gulp vscode-win32-x64
 ```
 
-## Documentation & License
+<details>
+<summary><strong>单独验证 LAB 的 Git 服务</strong></summary>
 
-- **Architecture, Gallery & Security**: [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) · [`docs/gallery.md`](docs/gallery.md) · [`SECURITY.md`](SECURITY.md) · [`CONTRIBUTING.md`](CONTRIBUTING.md) · [`CHANGELOG.md`](CHANGELOG.md).
-- **License**: Derived from Microsoft [`Code - OSS`](https://github.com/microsoft/vscode) under the **[MIT License](LICENSE.txt)** with all upstream copyright notices preserved.
+以下流程在临时 Git 仓库中运行集成测试，可在缺少 Electron 原生编译工具的环境执行。
+
+```powershell
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm -C build install --frozen-lockfile --ignore-scripts
+pnpm run transpile-client
+node --test test/codara-lab/experiments.test.mts
+```
+
+</details>
+
+## 文档与贡献
+
+| 主题 | 文档 |
+| --- | --- |
+| 产品范围 | [产品规格](docs/PRODUCT_SPEC.md) · [功能矩阵](docs/FEATURE_MATRIX.md) · [路线图](docs/ROADMAP.md) |
+| 工程与界面 | [上游分析](docs/UPSTREAM_ANALYSIS.md) · [架构](docs/ARCHITECTURE.md) · [界面规范](docs/UI_UX_SPEC.md) |
+| 实验与权限 | [实验系统](docs/EXPERIMENT_SYSTEM.md) · [Agent 协议](docs/AGENT_PROTOCOL.md) · [安全模型](docs/SECURITY_MODEL.md) |
+| 开发记录 | [贡献指南](CONTRIBUTING.md) · [协作约定](AGENTS.md) · [开发日志](docs/DEVELOPMENT_LOG.md) |
+
+提交反馈时，请附 Windows 版本、Git 版本、复现步骤和实际结果。公开附件前请移除密钥、私有路径与仓库信息。安全问题请走私有报告入口。 [问题反馈](https://github.com/LexianLix/Codara/issues) · [安全报告](SECURITY.md)
+
+## 致谢与许可证
+
+构川是个人维护的开源项目，以 Aexus Code 提交 `27643ec` 为基线，继承 Code-OSS 1.146.0。感谢 Daijunfan、Microsoft 和上游贡献者。 [Aexus Code](https://github.com/Daijunfan/Aexus-Code/tree/27643ecdb82fdbc23829ed7b0141715c0050e0f3) · [Code-OSS](https://github.com/microsoft/vscode/tree/69047191fc427f2f92828279aae1d90d8eeda7ab)
+
+仓库采用 [MIT 许可证](LICENSE.txt)，并保留[第三方声明](ThirdPartyNotices.txt)、[组件清单](cgmanifest.json)与[许可证清单](cglicenses.json)。外部 Coding Agent、扩展与模型服务适用各自许可及服务条款。

@@ -20,6 +20,7 @@ concurrency:
 
 jobs:
   core-typecheck-and-ade-tests:
+    if: github.repository == 'Daijunfan/Aexus-Code'
     name: Core Typecheck, ESLint, ADE Node & Browser Tests
     runs-on: ubuntu-latest
     timeout-minutes: 40
@@ -91,6 +92,7 @@ jobs:
           done
 
   agents-cli-and-cross-platform:
+    if: github.repository == 'Daijunfan/Aexus-Code'
     name: Agents & 45 ade_* CLIs (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
@@ -144,6 +146,7 @@ jobs:
         shell: bash
 
   docs-and-manifest-integrity:
+    if: github.repository == 'Daijunfan/Aexus-Code'
     name: Docs, Open VSX & Shell Hygiene
     runs-on: ubuntu-latest
     timeout-minutes: 10

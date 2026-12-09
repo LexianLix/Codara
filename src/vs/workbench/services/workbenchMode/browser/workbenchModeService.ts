@@ -5,6 +5,7 @@
 
 import { Emitter } from '../../../../base/common/event.js';
 import { Disposable } from '../../../../base/common/lifecycle.js';
+import { isWeb } from '../../../../base/common/platform.js';
 import { IContextKey, IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
 import { registerSingleton, InstantiationType } from '../../../../platform/instantiation/common/extensions.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
@@ -22,7 +23,8 @@ export class WorkbenchModeService extends Disposable implements IWorkbenchModeSe
 		@IContextKeyService contextKeyService: IContextKeyService,
 	) {
 		super();
-		this.currentMode = storageService.get('aexus.workbench.mode', StorageScope.WORKSPACE) === 'ade' ? 'ade' : 'ide';
+		const storedMode = storageService.get('aexus.workbench.mode', StorageScope.WORKSPACE);
+		this.currentMode = storedMode === 'ade' || (storedMode === 'lab' && !isWeb) ? storedMode : 'ide';
 		this.context = WorkbenchModeContext.bindTo(contextKeyService);
 		this.context.set(this.currentMode);
 	}
@@ -30,7 +32,7 @@ export class WorkbenchModeService extends Disposable implements IWorkbenchModeSe
 	get mode(): WorkbenchMode { return this.currentMode; }
 
 	setMode(mode: WorkbenchMode): void {
-		if (mode === this.currentMode) {
+		if (mode === this.currentMode || (mode === 'lab' && isWeb)) {
 			return;
 		}
 		this.currentMode = mode;

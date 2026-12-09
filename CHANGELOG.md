@@ -1,6 +1,13 @@
 # Changelog
 
-All notable releases and engineering milestones of **Aexus Code** are documented here.
+## 2026-12-09 · Codara source preview
+
+- Added the LAB workbench and a local Git Experiments workflow with commit baselines, detached worktrees, acceptance conditions, and history.
+- Added confirmed cleanup for clean experiment worktrees and kept the experiment record after removal.
+- Preserved the Code-OSS IDE and Aexus ADE. ADE autonomous mode defaults to off.
+- Verified the Git integration and workbench tests. Full Windows desktop verification remains open. [Development log](docs/DEVELOPMENT_LOG.md)
+
+## Aexus Code history
 
 ## [1.1.0] - 2026-11-19
 

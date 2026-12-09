@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 112 112" role="img" aria-labelledby="title">
+  <title id="title">Codara</title>
+  <rect x="2" y="2" width="108" height="108" rx="24" fill="#122331" stroke="#344f61" stroke-width="2"/>
+  <path d="M30 56h20c12 0 14-23 26-23h7M50 56c12 0 14 23 26 23h7" fill="none" stroke="#77d4c0" stroke-width="6" stroke-linecap="round"/>
+  <path d="M50 56h33" fill="none" stroke="#90b4ec" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="30" cy="56" r="5" fill="#edf7f8"/>
+  <circle cx="83" cy="33" r="5" fill="#edf7f8"/>
+  <circle cx="83" cy="56" r="5" fill="#edf7f8"/>
+  <circle cx="83" cy="79" r="5" fill="#edf7f8"/>
+</svg>

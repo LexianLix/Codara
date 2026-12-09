@@ -152,6 +152,8 @@ import { McpGatewayChannel } from '../../platform/mcp/node/mcpGatewayChannel.js'
 import { ADE_CLOUD_HOST_BACKEND_CHANNEL_NAME } from '../../platform/ade/common/adeCloudHosts.js';
 import { AdeCloudHostBackendChannel } from '../../platform/ade/common/adeCloudHostsIpc.js';
 import { ADE_CONTROL_CENTER_CHANNEL_NAME, AdeControlCenterChannel } from '../../platform/ade/common/adeControlCenterIpc.js';
+import { experimentChannelName, IExperimentService } from '../../platform/codaraLab/common/experimentService.js';
+import { GitExperiments } from '../../platform/codaraLab/node/gitExperiments.js';
 import { AdeCloudHostNodeService } from '../../platform/ade/node/adeCloudHostService.js';
 import { AdeControlCenterService } from '../../platform/ade/node/adeControlCenterService.js';
 import { IWebContentExtractorService } from '../../platform/webContentExtractor/common/webContentExtractor.js';
@@ -1538,6 +1540,18 @@ export class CodeApplication extends Disposable {
 		const mcpGatewayChannel = this._register(new McpGatewayChannel(mainProcessElectronServer, accessor.get(IMcpGatewayService), accessor.get(ILoggerMainService)));
 		mainProcessElectronServer.registerChannel(McpGatewayChannelName, mcpGatewayChannel);
 
+		const experiments = new GitExperiments(join(this.environmentMainService.userDataPath, 'codara-lab'));
+		const experimentApi: Omit<IExperimentService, '_serviceBrand'> = {
+			list: () => experiments.list(),
+			create: request => experiments.create(request),
+			removeWorkspace: id => experiments.removeWorkspace(id),
+			resolveWorkspace: id => experiments.resolveWorkspace(id),
+		};
+		mainProcessElectronServer.registerChannel(experimentChannelName, ProxyChannel.fromService(experimentApi, disposables));
+		this._register(this.lifecycleMainService.onWillShutdown(event => {
+			event.join('codaraLabExperiments', experiments.whenIdle());
+		}));
+
 		// ADE Resident Control Center & Cloud Hosts
 		// Self-disposes after its lifecycle join; CodeApplication disposes before later shutdown listeners run (see AgentHostProcessManager above).
 		const isCustomTestDataDir = Boolean(this.environmentMainService.args['user-data-dir'] || this.environmentMainService.args.extensionTestsPath);
@@ -1568,6 +1582,7 @@ export class CodeApplication extends Disposable {
 			mainProcessElectronServer.registerChannel(ADE_CLOUD_HOST_BACKEND_CHANNEL_NAME, new AdeCloudHostBackendChannel(adeCloudHostNodeService));
 
 			const controlCenter = new AdeControlCenterService({
+				adeHomeDir: join(this.environmentMainService.userDataPath, 'ade'),
 				cloudHostService: adeCloudHostNodeService,
 				logService: this.logService,
 			});

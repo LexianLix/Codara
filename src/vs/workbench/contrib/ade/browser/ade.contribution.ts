@@ -275,7 +275,7 @@ export class AdeAutonomousModeStatusContribution extends Disposable implements I
 	}
 
 	private buildEntry(): IStatusbarEntry {
-		const autonomous = readTrustedApplicationConfigValue<boolean>(this.configurationService, 'aexus.ade.autonomousMode') !== false;
+		const autonomous = readTrustedApplicationConfigValue<boolean>(this.configurationService, 'aexus.ade.autonomousMode') === true;
 		if (autonomous) {
 			return {
 				name: localize('adeStatusModeName', "Aexus ADE Permission Mode"),
@@ -385,10 +385,10 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).regis
 	properties: {
 		'aexus.ade.autonomousMode': {
 			type: 'boolean',
-			default: true,
+			default: false,
 			scope: ConfigurationScope.APPLICATION,
 			restricted: true,
-			description: localize('adeAutonomousModeDesc', "Application-scoped toggle controlling whether local and cloud ADE agent sessions default to Full Access / autonomous execution flags (enabled by default). Restricted to prevent repository settings from modifying it."),
+			description: localize('adeAutonomousModeDesc', "Allow ADE agent sessions to default to Full Access. Only application settings can enable this."),
 		},
 		[ADE_DISPLAY_LANGUAGE_CONFIG_KEY]: {
 			type: 'string',
@@ -852,7 +852,7 @@ registerAction2Safe(class ToggleAdeAutonomousModeAction extends Action2 {
 	async run(accessor: ServicesAccessor): Promise<void> {
 		const configurationService = accessor.get(IConfigurationService);
 		const notifications = accessor.get(INotificationService);
-		const current = readTrustedApplicationConfigValue<boolean>(configurationService, 'aexus.ade.autonomousMode') !== false;
+	const current = readTrustedApplicationConfigValue<boolean>(configurationService, 'aexus.ade.autonomousMode') === true;
 		const next = !current;
 		await configurationService.updateValue('aexus.ade.autonomousMode', next, ConfigurationTarget.USER);
 		notifications.info(next
