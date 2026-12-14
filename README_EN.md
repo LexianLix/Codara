@@ -1,44 +1,71 @@
-<p align="center">
-  <img src="docs/assets/codara-icon.png" width="96" height="96" alt="Codara mark">
-</p>
+<div align="center">
+  <img src="docs/assets/codara-icon.png" width="96" height="96" alt="Codara Icon" />
 
-<h1 align="center">Codara · 构川</h1>
+  <h1>Codara · 构川</h1>
 
-<p align="center"><strong>A Windows-first, local-first multi-agent software engineering lab</strong></p>
+  <p>
+    <strong>A Windows-first, local-first multi-agent software engineering lab uniting Code-OSS editing, ADE multi-agent collaboration, and isolated Git Worktree experiments.</strong>
+  </p>
 
-<p align="center">
-  <img src="https://img.shields.io/badge/Platform-Windows%20x64-201E1C?style=flat-square" alt="Windows-first">
-  <img src="https://img.shields.io/badge/Architecture-Local--First-201E1C?style=flat-square" alt="Local-First">
-  <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-201E1C?style=flat-square" alt="MIT License"></a>
-</p>
+  <p>
+    <img src="https://img.shields.io/badge/Platform-Windows%20x64-201E1C?style=flat-square" alt="Windows-first" />
+    <img src="https://img.shields.io/badge/Base-Code--OSS%201.146%20%2B%20Aexus%20Code-1A636E?style=flat-square" alt="Code-OSS + Aexus Code" />
+    <a href="docs/DEVELOPMENT_LOG.md"><img src="https://img.shields.io/badge/Stage-Source%20Preview%20(24%20Tests%20Pass)-2B7A58?style=flat-square" alt="Source Preview" /></a>
+    <a href="LICENSE.txt"><img src="https://img.shields.io/badge/License-MIT-52525B?style=flat-square" alt="MIT License" /></a>
+  </p>
 
-<p align="center">
-  <a href="README.md">简体中文</a> ·
-  <a href="#workbenches">Workbenches</a> ·
-  <a href="#build-from-source">Build from source</a> ·
-  <a href="CHANGELOG.md">Changelog</a> ·
-  <a href="https://github.com/LexianLix/Codara/issues">Issues</a>
-</p>
+  <p>
+    <a href="README.md">简体中文</a> ·
+    <a href="#preview">Preview</a> ·
+    <a href="#workbenches">Workbenches</a> ·
+    <a href="#build-from-source">Build</a> ·
+    <a href="docs/ARCHITECTURE.md">Architecture</a> ·
+    <a href="CHANGELOG.md">Changelog</a> ·
+    <a href="https://github.com/LexianLix/Codara/issues">Issues</a>
+  </p>
+</div>
 
-Codara brings everyday development, agent collaboration, and engineering experiments into one desktop workbench built on Aexus Code and Code-OSS. Use a Git commit as a shared starting point, create independent experiment workspaces, and keep an acceptance condition with each experiment.
+---
 
-**Project status · Source preview.** Five Windows Git integration tests and nineteen Electron workbench tests have passed. Full Windows desktop startup and packaging await verification. Arena and automated quality gates are on the roadmap. [Development log](docs/DEVELOPMENT_LOG.md) · [Feature matrix](docs/FEATURE_MATRIX.md)
+> **One task, multiple competing implementations.** **Codara** builds on **Aexus Code** and **Code-OSS** to unify daily coding (**IDE**), multi-agent orchestration (**ADE**), and reproducible parallel experiments (**LAB**) in one local Windows workbench. Fork isolated Git worktrees from the same commit, attach explicit acceptance criteria to each attempt, and review every diff line by line.
+
+---
+
+## Preview
+
+<table>
+  <tr>
+    <td align="center" width="50%"><img src="docs/promo/aexus-19-ade-ide-mirror-symmetry-dark.png" alt="ADE and IDE mirror symmetry workbench" /><br /><sub><b>ADE ⇄ IDE Mirror Workbench</b> (upstream Aexus Code baseline)</sub></td>
+    <td align="center" width="50%"><img src="docs/promo/aexus-14-multi-engine-live-agent-sessions-dark.png" alt="Multi-engine live agent sessions and diff verification" /><br /><sub><b>Multi-Engine Agent Sessions &amp; Live Diffs</b> (upstream baseline)</sub></td>
+  </tr>
+</table>
+
+> **Current Status · Source Preview (Phase 1)**: Local Git experiment lifecycle, history tracking, and safe worktree cleanup are implemented and verified with **5 Windows Git integration tests** and **19 Electron workbench tests**. Full Windows installer packaging, Arena side-by-side comparison, and automated quality gates are on the [roadmap](docs/ROADMAP.md).
+
+---
 
 ## Workbenches
 
-| Workbench | What it provides |
-| --- | --- |
-| **IDE** | Code-OSS editing, terminal, debugging, Git, and extensions. |
-| **ADE** | Aexus project views, agent organization, Tickets, shared whiteboards, and engine adapters. |
-| **LAB** | Local Git experiments, isolated working trees and indexes, acceptance conditions, and history. |
+```mermaid
+flowchart LR
+  HEAD["Local Git HEAD"] --> LAB["LAB · Parallel Experiments\nIsolated Worktrees + Acceptance Criteria"]
+  LAB --> IDE["IDE · Code-OSS Editor\nDiff Review · Terminal · Debugger"]
+  LAB --> ADE["ADE · Agent Collaboration\nTickets · Shared Whiteboards · Multi-Engine"]
+  IDE -. Review &amp; Merge .-> HEAD
+  ADE -. Deliver .-> HEAD
+```
 
-In **LAB**, select **New Experiment** and choose a local Git repository. Codara records the committed HEAD and prepares a detached worktree. Expand a record in **History** to see its commit, paths, Git version, and acceptance condition. **Open Worktree** opens it in a separate window. **Remove Worktree** requires confirmation and preserves the history.
+| Workbench | Role | Key Capabilities |
+| :--- | :--- | :--- |
+| **IDE** | Daily Engineering | Full Code-OSS 1.146 editor, terminal, debugger, Git integration, and extensions |
+| **ADE** | Multi-Agent Collaboration | Inherited Aexus project views, agent orgs, Tickets, shared whiteboards, and engine adapters |
+| **LAB** | Parallel Experiment Lab | Detached Git worktrees from committed `HEAD`, acceptance conditions, guarded removal, and audit history |
 
-Git Worktree isolates the working directory and index. Processes run with the permissions of the local environment. [Experiment system](docs/EXPERIMENT_SYSTEM.md) · [Security model](docs/SECURITY_MODEL.md)
+---
 
-## Build from source
+## Build from Source
 
-A Windows desktop build needs Git for Windows, Node.js **24.22.1**, pnpm **12.16.0**, Python 3, MSVC C++ Build Tools, and the Windows SDK. [Code-OSS prerequisites](https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites)
+Requires **Git for Windows**, **Node.js 24.22.1**, **pnpm 12.16.0**, **Python 3**, **MSVC C++ Build Tools**, and the **Windows SDK** ([Code-OSS prerequisites](https://github.com/microsoft/vscode/wiki/How-to-Contribute#prerequisites)):
 
 ```powershell
 git clone https://github.com/LexianLix/Codara.git
@@ -48,10 +75,42 @@ cd Codara
 .\scripts\aexus-env.ps1 .\scripts\code.bat
 ```
 
-The [Chinese README](README.md#从源码构建) also gives a Git integration test path for machines without the Electron native compiler toolchain.
+<details>
+<summary><strong>Run LAB Git Integration Tests Without Native Electron Toolchain</strong></summary>
 
-## Contributing and license
+```powershell
+pnpm install --frozen-lockfile --ignore-scripts
+pnpm -C build install --frozen-lockfile --ignore-scripts
+pnpm run transpile-client
+node --test test/codara-lab/experiments.test.mts
+```
 
-See the [contribution guide](CONTRIBUTING.md), [architecture](docs/ARCHITECTURE.md), and [roadmap](docs/ROADMAP.md). Use [GitHub Issues](https://github.com/LexianLix/Codara/issues) for bugs and feature requests. Report security issues through the private channel described in [SECURITY.md](SECURITY.md).
+</details>
 
-Codara is MIT-licensed and preserves the notices of Daijunfan, Microsoft, and other contributors. It is based on Aexus Code commit `27643ec` and Code-OSS 1.146.0. [License](LICENSE.txt) · [Third-party notices](ThirdPartyNotices.txt) · [Upstream analysis](docs/UPSTREAM_ANALYSIS.md)
+---
+
+## Documentation, License & Credits
+
+Explore [docs/PRODUCT_SPEC.md](docs/PRODUCT_SPEC.md), [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), [docs/EXPERIMENT_SYSTEM.md](docs/EXPERIMENT_SYSTEM.md), [docs/SECURITY_MODEL.md](docs/SECURITY_MODEL.md), and [CONTRIBUTING.md](CONTRIBUTING.md).
+
+MIT-licensed ([LICENSE.txt](LICENSE.txt)) based on Aexus Code commit `27643ec` and Code-OSS 1.146.0, preserving full upstream notices in [ThirdPartyNotices.txt](ThirdPartyNotices.txt).
+
+---
+
+<p align="center">
+  <strong>More Independent Projects by <a href="https://myhexu.xyz/">Lexian</a></strong><br/>
+  <sub>Desktop Workbenches &amp; Open Textbooks:</sub>
+  <a href="https://github.com/LexianLix/Codara">Codara</a> ·
+  <a href="https://github.com/LexianLix/foliora">Foliora</a> ·
+  <a href="https://github.com/LexianLix/neiora">Neiora</a> ·
+  <a href="https://github.com/LexianLix/OpenCS-Textbooks">OpenCS-Textbooks</a> ·
+  <a href="https://github.com/LexianLix/asteria">Asteria</a><br/>
+  <sub>Mobile Apps &amp; Acoustic Tools:</sub>
+  <a href="https://github.com/LexianLix/ondune">Ondune</a> ·
+  <a href="https://github.com/LexianLix/manxia">Manxia</a> ·
+  <a href="https://github.com/LexianLix/echora">Echora</a> ·
+  <a href="https://myhexu.xyz/hexu/">Hexu</a><br/>
+  <sub>AI Engineering Systems:</sub>
+  <a href="https://github.com/LexianLix/PromptMesh">PromptMesh</a> ·
+  <a href="https://github.com/LexianLix/CodeVoyager">CodeVoyager</a>
+</p>
